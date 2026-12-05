@@ -9,7 +9,7 @@
 
   "modules-left": ["group/g-info", "hyprland/workspaces", "custom/cava", "mpris"],
   "modules-center": ["hyprland/window"],
-  "modules-right": ["group/g-audio", "group/g-sys", "tray", "group/g-power"],
+  "modules-right": ["custom/spotify", "group/g-audio", "group/g-sys", "tray", "group/g-power"],
 
   "group/g-info":  { "orientation": "horizontal", "modules": ["clock", "custom/weather"] },
   "group/g-audio": { "orientation": "horizontal", "modules": ["pulseaudio", "pulseaudio#mic", "bluetooth"] },
@@ -31,6 +31,15 @@
 
   "clock": { "format": "󰃭 {:%H:%M %a}", "tooltip-format": "<tt>{calendar}</tt>", "interval": 30 },
   "custom/cava": { "exec": "~/.config/waybar/scripts/cava.sh", "format": "{}", "tooltip": false },
+  "custom/spotify": {
+    "exec": "~/.config/waybar/scripts/spotify.sh",
+    "return-type": "json",
+    "interval": 2,
+    "on-click": "pgrep -x spotify >/dev/null && hyprctl dispatch focuswindow 'class:^([Ss]potify)$' || (spotify &)",
+    "on-click-right": "playerctl -p spotify play-pause",
+    "on-scroll-up": "playerctl -p spotify next",
+    "on-scroll-down": "playerctl -p spotify previous"
+  },
   "custom/weather": { "exec": "~/.config/waybar/scripts/weather.sh", "interval": 1800, "format": "󰖙 {}", "tooltip": false },
 
   "hyprland/workspaces": {

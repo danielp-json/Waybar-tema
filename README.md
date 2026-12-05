@@ -10,6 +10,7 @@ Minha configuração da Waybar para Hyprland: caixinhas com linha colorida, work
 - Workspaces em números persas
 - Visualizador de áudio (cava)
 - Música tocando (mpris / playerctl)
+- Ícone do Spotify (verde tocando; clique abre, botão direito pausa, rolar troca a música)
 - Título da janela ativa
 - Volume, microfone, bluetooth, bateria, brilho e CPU
 - Menu de energia: suspender, reiniciar e desligar (passe o mouse no ⏻)

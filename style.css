@@ -91,3 +91,16 @@ window#waybar.empty #window { background: transparent; border-bottom-color: tran
   margin: 2px 0;
   font-family: "JetBrainsMono Nerd Font", monospace;
 }
+
+/* spotify */
+#custom-spotify {
+  background: #1e1f2e;
+  color: #6c6f85;
+  border-radius: 4px;
+  border-bottom: 2px solid #1db954;
+  padding: 0 10px;
+  margin: 2px 0;
+  font-size: 15px;
+}
+#custom-spotify.playing { color: #1db954; }
+#custom-spotify.paused  { color: #c8cbe0; }
