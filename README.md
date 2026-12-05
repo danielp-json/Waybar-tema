@@ -1,4 +1,4 @@
-# 🌸 Waybar-tema
+#  Waybar-tema
 
 Minha configuração da Waybar para Hyprland: caixinhas com linha colorida, workspaces em números persas (۱ ۲ ۳) e menu de energia.
 
