@@ -8,6 +8,7 @@ Minha configuração da Waybar para Hyprland: caixinhas com linha colorida, work
 
 - Relógio + clima (wttr.in)
 - Workspaces em números persas
+- Visualizador de áudio (cava)
 - Música tocando (mpris / playerctl)
 - Título da janela ativa
 - Volume, microfone, bluetooth, bateria, brilho e CPU
@@ -16,7 +17,7 @@ Minha configuração da Waybar para Hyprland: caixinhas com linha colorida, work
 ## 📦 Dependências (Arch)
 
 ```bash
-sudo pacman -S waybar playerctl curl pavucontrol blueman \
+sudo pacman -S waybar cava playerctl curl pavucontrol blueman \
   ttf-jetbrains-mono-nerd noto-fonts
 ```
 

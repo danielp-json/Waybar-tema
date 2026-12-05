@@ -80,3 +80,14 @@ tooltip { background: @box; border: 1px solid @dim; }
 #battery.critical { color: @pink; }
 
 window#waybar.empty #window { background: transparent; border-bottom-color: transparent; }
+
+/* visualizador de áudio */
+#custom-cava {
+  background: #0b0b10;
+  color: #f0a48a;
+  border-radius: 4px;
+  border-bottom: 2px solid #f0a48a;
+  padding: 0 8px;
+  margin: 2px 0;
+  font-family: "JetBrainsMono Nerd Font", monospace;
+}

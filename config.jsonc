@@ -7,7 +7,7 @@
   "margin-right": 0,
   "spacing": 6,
 
-  "modules-left": ["group/g-info", "hyprland/workspaces", "mpris"],
+  "modules-left": ["group/g-info", "hyprland/workspaces", "custom/cava", "mpris"],
   "modules-center": ["hyprland/window"],
   "modules-right": ["group/g-audio", "group/g-sys", "tray", "group/g-power"],
 
@@ -30,6 +30,7 @@
   "custom/shutdown": { "format": "󰐥", "tooltip-format": "Desligar (clique duplo)",     "on-double-click": "systemctl poweroff" },
 
   "clock": { "format": "󰃭 {:%H:%M %a}", "tooltip-format": "<tt>{calendar}</tt>", "interval": 30 },
+  "custom/cava": { "exec": "~/.config/waybar/scripts/cava.sh", "format": "{}", "tooltip": false },
   "custom/weather": { "exec": "~/.config/waybar/scripts/weather.sh", "interval": 1800, "format": "󰖙 {}", "tooltip": false },
 
   "hyprland/workspaces": {
