@@ -1,0 +1,81 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 26,
+  "margin-top": 4,
+  "margin-left": 6,
+  "margin-right": 6,
+  "spacing": 6,
+
+  "modules-left": ["group/g-info", "hyprland/workspaces", "mpris"],
+  "modules-center": ["hyprland/window"],
+  "modules-right": ["group/g-audio", "group/g-sys", "tray", "group/g-power"],
+
+  "group/g-info":  { "orientation": "horizontal", "modules": ["clock", "custom/weather"] },
+  "group/g-audio": { "orientation": "horizontal", "modules": ["pulseaudio", "pulseaudio#mic", "bluetooth"] },
+  "group/g-sys":   { "orientation": "horizontal", "modules": ["battery", "backlight", "cpu"] },
+
+  "group/g-power": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 300,
+      "children-class": "power-child",
+      "transition-left-to-right": false
+    },
+    "modules": ["custom/power", "custom/suspend", "custom/reboot", "custom/shutdown"]
+  },
+  "custom/power":    { "format": "⏻", "tooltip": false },
+  "custom/suspend":  { "format": "󰒲", "tooltip-format": "Suspender (clique)",          "on-click": "systemctl suspend" },
+  "custom/reboot":   { "format": "󰜉", "tooltip-format": "Reiniciar (clique duplo)",    "on-double-click": "systemctl reboot" },
+  "custom/shutdown": { "format": "󰐥", "tooltip-format": "Desligar (clique duplo)",     "on-double-click": "systemctl poweroff" },
+
+  "clock": { "format": "󰃭 {:%H:%M %a}", "tooltip-format": "<tt>{calendar}</tt>", "interval": 30 },
+  "custom/weather": { "exec": "~/.config/waybar/scripts/weather.sh", "interval": 1800, "format": "󰖙 {}", "tooltip": false },
+
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "on-click": "activate",
+    "sort-by-number": true,
+    "persistent-workspaces": { "*": 5 },
+    "format-icons": {
+      "1": "۱", "2": "۲", "3": "۳", "4": "۴", "5": "۵",
+      "6": "۶", "7": "۷", "8": "۸", "9": "۹", "10": "۱۰"
+    }
+  },
+
+  "mpris": {
+    "format": "󰋋 {artist} - {title}",
+    "format-paused": "󰏤 {artist} - {title}",
+    "max-length": 26,
+    "on-click": "playerctl play-pause",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous"
+  },
+
+  "hyprland/window": { "format": "▶ {title}", "max-length": 60, "separate-outputs": true },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟",
+    "format-icons": { "headphone": "󰋋", "default": ["󰕿", "󰖀", "󰕾"] },
+    "on-click": "pavucontrol",
+    "scroll-step": 5
+  },
+  "pulseaudio#mic": {
+    "format": "{format_source}",
+    "format-source": "󰍬",
+    "format-source-muted": "󰍭",
+    "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle"
+  },
+  "bluetooth": { "format": "󰂯", "format-off": "󰂲", "format-connected": "󰂱 {num_connections}", "on-click": "blueman-manager" },
+
+  "battery": {
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"],
+    "states": { "warning": 25, "critical": 10 }
+  },
+  "backlight": { "format": "󰃟 {percent}%" },
+  "cpu": { "format": "󰍛 {usage}%", "interval": 3 },
+  "tray": { "icon-size": 14, "spacing": 6 }
+}

@@ -1,0 +1,80 @@
+@define-color bar    #13131c;
+@define-color box    #1e1f2e;
+@define-color fg     #c8cbe0;
+@define-color dim    #6c6f85;
+@define-color pink   #f38ba8;
+@define-color blue   #7aa2f7;
+@define-color orange #ff9e64;
+@define-color purple #bb9af7;
+@define-color red    #e06c75;
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "Vazirmatn", "Noto Sans Arabic", monospace;
+  font-size: 12px;
+  font-weight: bold;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+}
+
+window#waybar { background: alpha(@bar, 0.92); color: @fg; }
+tooltip { background: @box; border: 1px solid @dim; }
+
+/* caixinhas com linha colorida embaixo */
+#g-info, #workspaces, #mpris, #window, #g-audio, #g-sys, #tray, #g-power {
+  background: @box;
+  border-radius: 4px;
+  border-bottom: 2px solid @dim;
+  padding: 0 8px;
+  margin: 2px 0;
+}
+
+#g-info     { border-bottom-color: @purple; }
+#workspaces { border-bottom-color: @pink; padding: 0 2px; }
+#mpris      { border-bottom-color: @blue; }
+#window     { border-bottom-color: @purple; }
+#g-audio    { border-bottom-color: @blue; }
+#g-sys      { border-bottom-color: @orange; }
+#g-power    { border-bottom-color: @red; padding: 0 4px; }
+
+#clock { font-weight: 800; }
+
+#clock, #custom-weather,
+#pulseaudio, #bluetooth,
+#battery, #backlight, #cpu { padding: 0 5px; }
+
+/* workspaces em persa */
+#workspaces button {
+  font-family: "Vazirmatn", "Noto Sans Arabic", sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  color: @dim;
+  background: transparent;
+  padding: 0 8px;
+  box-shadow: none;
+  text-shadow: none;
+}
+#workspaces button.active { color: @pink; font-weight: 900; }
+#workspaces button.urgent { color: @orange; }
+#workspaces button:hover  { color: @fg; background: alpha(@pink, 0.12); }
+
+/* menu de energia */
+#custom-power, #custom-suspend, #custom-reboot, #custom-shutdown {
+  font-size: 14px;
+  padding: 0 7px;
+}
+#custom-power    { color: @red; }
+#custom-suspend  { color: @blue; }
+#custom-reboot   { color: @orange; }
+#custom-shutdown { color: @red; }
+#custom-suspend:hover, #custom-reboot:hover, #custom-shutdown:hover {
+  background: alpha(@fg, 0.08);
+  border-radius: 3px;
+}
+
+#mpris.paused { color: @dim; }
+#pulseaudio.muted, #pulseaudio.mic.source-muted, #bluetooth.off { color: @dim; }
+#battery.warning  { color: @orange; }
+#battery.critical { color: @pink; }
+
+window#waybar.empty #window { background: transparent; border-bottom-color: transparent; }

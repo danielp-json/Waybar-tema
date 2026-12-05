@@ -1,0 +1,29 @@
+# 🌸 Waybar
+
+Minha configuração da Waybar para Hyprland: caixinhas com linha colorida, workspaces em números persas (۱ ۲ ۳) e menu de energia.
+
+![screenshot](screenshot.png)
+
+## ✨ Recursos
+
+- Relógio + clima (wttr.in)
+- Workspaces em números persas
+- Música tocando (mpris / playerctl)
+- Título da janela ativa
+- Volume, microfone, bluetooth, bateria, brilho e CPU
+- Menu de energia: suspender, reiniciar e desligar (passe o mouse no ⏻)
+
+## 📦 Dependências (Arch)
+
+```bash
+sudo pacman -S waybar playerctl curl pavucontrol blueman \
+  ttf-jetbrains-mono-nerd noto-fonts
+```
+
+## 🚀 Instalação
+
+```bash
+git clone https://github.com/danielp-json/waybar ~/.config/waybar
+chmod +x ~/.config/waybar/scripts/*.sh
+pkill waybar; waybar &
+```
