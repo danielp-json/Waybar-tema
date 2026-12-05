@@ -1,4 +1,4 @@
-# 🌸 Waybar
+# 🌸 Waybar-tema
 
 Minha configuração da Waybar para Hyprland: caixinhas com linha colorida, workspaces em números persas (۱ ۲ ۳) e menu de energia.
 
@@ -23,7 +23,7 @@ sudo pacman -S waybar playerctl curl pavucontrol blueman \
 ## 🚀 Instalação
 
 ```bash
-git clone https://github.com/danielp-json/waybar ~/.config/waybar
+git clone https://github.com/danielp-json/Waybar-tema ~/.config/waybar
 chmod +x ~/.config/waybar/scripts/*.sh
 pkill waybar; waybar &
 ```
