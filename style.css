@@ -17,7 +17,9 @@
   border-radius: 0;
 }
 
-window#waybar { background: alpha(@bar, 0.92); color: @fg; }
+window#waybar { background: @bar; color: @fg; }
+.modules-left { margin-left: 6px; }
+.modules-right { margin-right: 6px; }
 tooltip { background: @box; border: 1px solid @dim; }
 
 /* caixinhas com linha colorida embaixo */
